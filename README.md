@@ -2,14 +2,16 @@
 
 Run **IBM Basic FORTRAN IV** and **IBM COBOL D** on one emulated Model 30. Watch DOS/360 read a deck, compile it, link it, and send the report to the IBM 1403 printer. You can also take over at the 2030 operator panel.
 
-**Start here.** Download the project as a ZIP and extract it. Open [index.html](index.html) from the extracted folder in a current desktop browser. If you have only the HTML file, open it directly. The page includes both disk packs, the console, the compilers, and 58 editable examples. You can disconnect from the network. GitHub’s file viewer shows the file without running it.
+**[Open the emulator](https://luiscunhacsc.github.io/IBM-System-360/)** to start at the **Operator Console**. Choose **Begin my first job** for a guided session, or go straight to [FORTRAN IV](https://luiscunhacsc.github.io/IBM-System-360/#fortran) or [COBOL D](https://luiscunhacsc.github.io/IBM-System-360/#cobol).
+
+**To work offline**, download the project as a ZIP, extract it and open [index.html](index.html) in a current desktop browser. The HTML file alone contains both disk packs, the console, the compilers and 58 editable examples.
 
 ## Your first two jobs
 
 The box office has sold 87 tickets for a theater that seats 120 people. Predict how many more tickets you can sell.
 
-1. With **COBOL D** selected, keep **SEATS** and click **Run COBOL**. The printer reports `SEATS LEFT  033`.
-2. Select **Basic FORTRAN IV** and click **Run FORTRAN**. You should see ` 33 SEATS LEFT`. The COBOL picture fills the field with zeros. The FORTRAN format uses spaces.
+1. Select **COBOL D**, keep **SEATS** and click **Run COBOL**. The printer reports `SEATS LEFT  033`.
+2. Select **FORTRAN IV** and click **Run FORTRAN**. You should see ` 33 SEATS LEFT`. The COBOL picture fills the field with zeros. The FORTRAN format uses spaces.
 3. In FORTRAN, change `SOLD=87` to `SOLD=109`. In COBOL, change `VALUE 87.` on card 000100 to `VALUE 109.` Keep the period. Run each job again. Do the two programs agree on the 11 seats left?
 4. Open **1403 printer**. Find the line containing only `// EXEC`. The lines below it are the program’s report. The source and compiler messages appear higher up.
 
@@ -17,7 +19,7 @@ The box office has sold 87 tickets for a theater that seats 120 people. Predict 
 | --- | --- |
 | Work through the examples | [Lab guide](labs/README.md) with 24 COBOL and 34 FORTRAN programs |
 | Load my own source or data cards | [Card layout, input and troubleshooting](docs/OPERATING.md) |
-| Learn the physical controls | **Operator console** → **Begin my first job**, or choose a panel lesson |
+| Learn the physical controls | **Operator Console** → **Begin my first job**, or choose a panel lesson |
 | Ask an AI assistant to write and test a program | **AI Workshop** or [the standalone worksheet](AI-Workshop.html) and [instructions](AI-ASSISTED.md) |
 | Rebuild the page or check the original trainer | [Engine, provenance and regression tests](docs/ENGINE.md) |
 

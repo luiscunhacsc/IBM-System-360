@@ -50,6 +50,26 @@ def catalog(p):
     print('PASS all 58 menu programs on a single page', flush=True)
 
 
+def entry_points(p):
+    for fragment, button in [('#fortran', '#cbFortranBtn'), ('#cobol', '#cbDeskBtn'),
+                             ('#console', '#cbMachineBtn'), ('', '#cbMachineBtn')]:
+        p.goto('about:blank')  # Test a fresh launch, not just a change of fragment.
+        p.goto(URL + fragment)
+        p.wait_for_selector('#cbRun:enabled', state='attached')
+        assert p.locator('.cbNav [aria-pressed=true]').count() == 1
+        assert p.get_attribute(button, 'aria-pressed') == 'true'
+        if button == '#cbMachineBtn':
+            assert p.is_visible('#console') and p.is_hidden('#cbDesk')
+        else:
+            assert p.is_visible('#cbDesk') and p.get_attribute('#cbDesk', 'data-language') == fragment[1:]
+            assert p.input_value('#cbSource')
+    p.goto(URL + '#fortran')
+    p.wait_for_selector('#cbDesk[data-language=fortran]')
+    p.goto(URL)
+    p.wait_for_selector('#console:visible')
+    print('PASS default Operator Console, direct workspace links and in-page navigation', flush=True)
+
+
 def interaction(p):
     p.evaluate("localStorage.setItem('s360-source','ORIGINAL DRAFT')")
     p.evaluate("localStorage.setItem('cobd-edition-s360-source','COBOL DRAFT')")
@@ -164,7 +184,8 @@ def main():
         p.on('pageerror', lambda e: errors.append(str(e)))
         p.on('request', lambda r: errors.append(r.url) if r.url.startswith(('http:', 'https:')) else None)
         p.on('dialog', lambda d: d.accept())
-        p.goto(URL)
+        entry_points(p)
+        p.click('#cbDeskBtn')
         p.wait_for_selector('#cbRun:enabled')
         if args.catalog:
             catalog(p)

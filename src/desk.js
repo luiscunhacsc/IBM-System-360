@@ -4,7 +4,8 @@ const cbDesk = (() => {
   const text = (id, value) => { ui(id).textContent = value; };
   const library = __EXAMPLES__;
   const draft = JSON.parse(JSON.stringify(library));
-  const workspace = {cobol: {index: 0}, fortran: {index: 0}};
+  // The disks can finish mounting before the operator opens either editor.
+  const workspace = {cobol: {index: 0, files: {}}, fortran: {index: 0, files: {}}};
   const buttons = {cobol: ui('DeskBtn'), fortran: ui('FortranBtn'), console: ui('MachineBtn')};
   const source = ui('Source'), data = ui('Data'), select = ui('Sample'), paper = ui('Print');
   const stages = $$('#cbDesk .cbStage span');
@@ -331,8 +332,11 @@ const cbDesk = (() => {
     setStatus('Stopped','Stopped by the operator before submission.');
   };
   ui('Run').onclick = run;
-  const initial = location.hash.slice(1).toLowerCase();
-  view('cobol');
-  if (initial !== 'cobol') view(initial);
+  function viewFromLocation() {
+    const name = location.hash.slice(1).toLowerCase();
+    view(Object.hasOwn(buttons, name) ? name : 'console');
+  }
+  window.addEventListener('hashchange', viewFromLocation);
+  viewFromLocation();
   return {tick,live:() => !!active?.started};
 })();
