@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AI Workshop · IBM System/360 Model 30</title>
+<style>
+:root{color-scheme:light;--navy:#112934;--teal:#006b60;--muted:#52666b;--paper:#fffef8;--gold:#ffca68;--rule:#c0cbc4;--rust:#993914;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#eeeee6;color:var(--navy);font:15px/1.45 'IBM Plex Sans','Segoe UI',Arial,sans-serif}
+h1,h2,p,pre,fieldset{margin:0}
+fieldset{border:0;padding:0;min-width:0}
+legend{padding:0}
+button,a,input{touch-action:manipulation}
+button,a{cursor:pointer}
+a{color:var(--teal);font-weight:600;text-underline-offset:3px}
+button,input,textarea{font:inherit;color:inherit}
+button,nav a{font-size:14px;line-height:1.3;font-weight:600;padding:9px 13px;border-radius:4px;text-decoration:none;background:var(--paper);border:1px solid #aebeb8}
+button:hover,a:hover{box-shadow:0 0 0 1px var(--teal)}
+button:disabled{opacity:.55;cursor:default;box-shadow:none}
+:focus-visible{outline:3px solid #c2532b;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(1260px,94%);margin:auto}
+header{background:var(--navy);color:var(--paper);border-top:5px solid var(--gold);padding:16px 0}
+header .wrap,.mast,.row,nav,.topline,.actions{display:flex;align-items:center;gap:12px}
+header .wrap,.topline,.row{justify-content:space-between}
+header .wrap,nav,.row,.topline,.actions{flex-wrap:wrap}
+.mast{gap:16px}
+.logo{width:63px;height:53px;flex:none}
+.eyebrow,.tag{font:600 11px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.eyebrow{color:#a7dfd1}
+h1{font-size:clamp(28px,3vw,34px);line-height:1.15;letter-spacing:-.03em}
+nav{gap:8px}
+nav a{color:#f7fbf6;background:transparent;border-color:#688285;padding:10px 13px;display:inline-flex;align-items:center;gap:8px}
+nav a:hover,nav a:focus-visible{background:#1b454c;outline-color:var(--gold);border-color:#b9d5d3}
+nav svg{width:13px;height:13px;color:var(--gold);flex:none}
+.topline{padding:22px 0 18px;gap:14px}
+.lead{max-width:76ch;flex:1 1 400px;color:#294a53}
+.lead b{font-size:16px;color:var(--navy)}
+#languages{display:flex;gap:0;border:1px solid #8da49d;background:var(--paper);border-radius:5px}
+#languages button{background:transparent;color:#345056;border:0;border-radius:3px;letter-spacing:.025em;min-height:44px;padding:12px 18px}
+#languages button[aria-pressed=true]{background:var(--teal);color:white;box-shadow:0 0 0 1px var(--teal)}
+#languages button::before{display:inline-block;content:'';width:8px;height:8px;border-radius:100%;margin-right:8px;background:#c8d2cd;vertical-align:1px}
+#languages button[aria-pressed=true]::before{background:var(--gold)}
+.grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.22fr);gap:18px}
+section{min-width:0;display:flex;flex-direction:column;border:1px solid var(--rule);border-top:4px solid var(--teal);background:var(--paper);padding:17px 20px 16px;box-shadow:0 2px 6px #11293408}
+section+section{border-top-color:var(--navy)}
+h2{font-size:20px;letter-spacing:-.025em;line-height:1.25}
+h2 span{font:600 14px var(--mono);color:var(--teal);vertical-align:2px;margin-right:8px}
+#label{color:var(--muted);font:600 12px var(--mono);line-height:1.35}
+.actions{gap:8px}
+.bar{margin-bottom:13px}
+.bar button{font-size:13px;padding:6px 9px}
+label,legend{font-size:14px;font-weight:bold}
+textarea{display:block;width:100%;border:1px solid #aabdb5;border-radius:3px;background:#fff;resize:vertical;min-height:52px;padding:8px 10px;margin:4px 0 12px;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#76948b #edf1ea}
+textarea:focus{outline:2px solid #007c70;outline-offset:0}
+#criteria{margin-bottom:10px}
+#goal{height:67px}
+#inputs{height:75px}
+#output,#criteria{height:66px}
+fieldset{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:4px 0 9px}
+fieldset label{display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:500;min-height:26px}
+input[type=radio]{appearance:auto;width:17px;height:17px;accent-color:var(--teal);margin:0}
+.primary{color:white;background:var(--teal);border-color:var(--teal)}
+.primary:hover{background:#00584f}
+#apply{color:#fff;background:var(--navy);border-color:var(--navy)}
+.row.low{margin-top:auto;justify-content:flex-start;gap:9px}
+#note,#status{font-size:13px;color:var(--muted);margin:8px 0 0;min-height:19px}
+#note.alert,#status.alert{color:var(--rust);font-weight:600}
+#request{font:14px/22px var(--mono);border-radius:0;border:0;background:repeating-linear-gradient(#f9fbf2 0 22px,#e6f0e2 22px 44px);background-position:0 13px;background-attachment:local;padding:13px 10px;overflow:auto;min-height:290px;height:100%;resize:none;margin:0;color:#163532}
+.stock{flex:1;min-height:315px;position:relative;background:radial-gradient(circle,#bbc9be 2.4px,transparent 3px) 6px 2px / 8px 19px repeat-y,radial-gradient(circle,#bbc9be 2.4px,transparent 3px) right 6px top 2px / 8px 19px repeat-y,#f3f5e9;border-block:1px dashed #829889;margin-bottom:12px}
+.stock:focus-within{outline:2px solid var(--teal)}
+.stock #request{outline:none;position:absolute;inset:0 20px;width:calc(100% - 40px)}
+.command{padding:11px 13px;background:#183943;color:var(--paper);font:13px/1.4 var(--mono);display:flex;gap:9px;overflow-wrap:anywhere}
+.command span{color:var(--gold);font-weight:600;user-select:none}
+.command code{font:inherit}
+#flag{font-size:10px;color:var(--muted)}
+#flag.alert{color:var(--rust)}
+#copy,#save{min-height:39px}
+#status{color:var(--teal)}
+aside{margin:16px 0 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;padding:17px 19px;background:#e1e9df;border-left:3px solid var(--teal)}
+aside .tag{color:#145c56;font-size:11px;margin-bottom:4px}
+aside p{font-size:14px;color:#284950}
+aside code,footer code{font-family:var(--mono);font-size:.94em}
+footer{padding:0 0 18px;color:var(--muted);font-size:13px}
+noscript{display:block;padding:18px;background:#ffe8b1}
+@media(max-width:1020px){.grid{gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}.wrap{width:96%}section{padding:14px}aside{gap:14px}#languages button{padding:10px 13px}.topline{padding:16px 0}.bar{gap:8px}.stock #request{inset:0 15px;width:calc(100% - 30px);font-size:13.5px}.stock{background-position:4px 2px,right 4px top 2px}.command{font-size:12px}nav a{font-size:13px;padding:9px}.logo{width:51px;height:48px}}
+@media(max-width:810px){.wrap{width:min(660px,94%)}.grid{grid-template-columns:minmax(0,1fr)}.mast{gap:12px}.lead{flex-basis:100%}.topline{gap:12px}.stock{height:420px;min-height:0;flex:none}.stock #request{font-size:14px}#languages{width:100%}#languages button{flex:1}textarea{font-size:16px}aside{grid-template-columns:1fr;gap:14px}header .wrap{gap:14px}.bar{margin-bottom:12px}#goal,#inputs,#criteria,#output{height:74px}.row.low{gap:7px}.actions{gap:6px}}
+@media(max-width:540px){nav{width:100%}nav a{flex:1;justify-content:center;white-space:nowrap;padding:9px 6px;font-size:12.5px;gap:6px}.wrap{width:95%}header .wrap,footer.wrap{width:92%}.eyebrow{font-size:10px;letter-spacing:.075em}.logo{width:45px;height:42px}#languages button{font-size:13px;padding:10px 7px}.lead{font-size:14px}.lead b{font-size:15px}.topline{padding:14px 0;gap:12px}section{padding:12px}.bar h2{font-size:18px}.bar button{font-size:12px}.bar{gap:9px}.stock{height:370px}.stock #request{inset:0 12px;width:calc(100% - 24px);font-size:13.5px;padding-inline:5px}.stock{background-position:2px 2px,right 2px top 2px}#copy,#save,#apply,#restore,#undo{font-size:13px;padding:9px 11px}aside{padding:14px;margin:12px 0}.command{font-size:12px;padding:10px 9px}#label{font-size:11px}fieldset{gap:6px 14px}#inputs,#criteria,#output,#goal{height:88px}#flag{font-size:10px}}
+@media(max-width:360px){nav a{font-size:12px}nav svg{display:none}.eyebrow{font-size:9.5px}#languages button::before{display:none}.bar{flex-wrap:wrap}#inputs,#criteria{height:107px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="mast">
+ <svg class="logo" viewBox="0 0 65 50" aria-hidden="true" fill="none" stroke="#ffca68" stroke-width="2">
+  <path d="M2 12 12 2H63V48H2Z"/><path d="M9 33H16 M19 18H26 M29 29H36 M39 11H46 M49 27H56" stroke-width="7"/><path d="M9 41H56" stroke="#bce2da" stroke-width="2" stroke-dasharray="2 3"/>
+ </svg>
+ <div><div class="eyebrow">IBM System/360 &nbsp; / &nbsp; Model 30</div><h1>AI Workshop</h1></div>
+ </div>
+ <nav aria-label="Open an emulator in a new tab">
+  <a href="./index.html#fortran" target="_blank" rel="noopener">FORTRAN desk <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M4 2h10v10" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+  <a href="./index.html#cobol" target="_blank" rel="noopener">COBOL desk <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M4 2h10v10" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+ </nav>
+</div></header>
+<main class="wrap">
+ <noscript>Enable JavaScript to build an offline request.</noscript>
+ <div class="topline">
+  <p class="lead"><b>What should the mainframe do?</b> Adapt an example or start a new topic. This page builds a request offline. Paste it into an AI assistant that can run the trainer on a computer.</p>
+  <div id="languages" role="group" aria-label="Programming language">
+   <button id="fortran" aria-pressed="true">Basic FORTRAN IV</button>
+   <button id="cobol" aria-pressed="false">COBOL D</button>
+  </div>
+ </div>
+ <div class="grid">
+  <section aria-labelledby="jobTitle">
+   <div class="row bar"><h2 id="jobTitle"><span>01</span>Describe the job</h2>
+    <div class="actions"><button id="fresh">New topic</button><button id="sample">Use example</button></div>
+   </div>
+   <label for="goal">Topic and goal</label>
+   <textarea id="goal" rows="2" placeholder="What problem should the program solve?" required></textarea>
+   <fieldset><legend>Where are the inputs?</legend>
+    <label><input id="inline" type="radio" name="mode" value="inline" checked> In the source</label>
+    <label><input id="cards" type="radio" name="mode" value="cards"> On data cards</label>
+   </fieldset>
+   <label for="inputs">Inputs and units</label>
+   <textarea id="inputs" rows="3" placeholder="List values or fixed-width records. Include units."></textarea>
+   <label for="output">Expected report</label>
+   <textarea id="output" rows="2" placeholder="What should appear on the 1403 printer?"></textarea>
+   <label for="criteria">Checks and constraints</label>
+   <textarea id="criteria" rows="2" placeholder="Give an answer you can check by hand or an edge case."></textarea>
+   <div class="row low"><button id="apply">Build request</button><button id="restore" hidden>Undo example</button></div>
+   <p id="note" role="status">Each language keeps a separate draft in this tab.</p>
+  </section>
+  <section aria-labelledby="preview">
+   <div class="row bar"><h2 id="preview"><span>02</span><label for="request" style="font:inherit">Review and share</label></h2><span id="flag" class="tag">Editable request</span></div>
+   <div class="command" aria-label="Command for the assistant"><span aria-hidden="true">&gt;</span><code id="command"></code></div>
+   <div class="stock"><textarea id="request" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Editable request for an external AI assistant" placeholder="Enter your topic to start a request."></textarea></div>
+   <div class="row low"><button id="copy" class="primary">Copy request</button><button id="save">Download .txt</button><button id="undo" hidden>Undo build</button></div>
+   <p id="status" role="status"></p>
+  </section>
+ </div>
+ <aside aria-label="Getting a verified result">
+  <div><div class="tag">Give the assistant access</div><p>Share the trusted project folder or its ZIP, including <code>run360.cjs</code>. Use Node.js 22 or 24. Remove personal data before sharing.</p></div>
+  <div><div class="tag">Ask for evidence</div><p>Keep the source, data cards, status, and 1403 listing. Find the bare <code>// EXEC</code> and check the printed answer against your own calculation.</p></div>
+  <div><div class="tag">If a run is unavailable</div><p>Keep predictions separate from observations. Use the command above from the project root or open a console to try the program yourself.</p></div>
+ </aside>
+</main>
+<footer class="wrap">Only the external assistant or the emulator runs a job. This page sends nothing. Download any request you want to keep before closing this tab.</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fields=['goal','inputs','output','criteria'];
+const specs={
+ fortran:{
+  label:'IBM Basic FORTRAN IV',banner:'360N-FO-451 CL 3-9',file:'MYJOB.f',launcher:'index.html#fortran',
+  example:{goal:'Make a projection chart for a film club. How long does the same reel last at different speeds?',inputs:'Use 2,160 frames. Try 18, 22, and 24 frames per second.',output:'Print a heading and one row per speed. Give the running time in seconds to two decimal places.',criteria:'Check that 24 fps gives 90.00 seconds and 22 fps gives about 98.18. Keep the fractional seconds.',cards:false},
+  rules:'Use uppercase fixed-form ASCII source. Put C in column 1 for comments, numeric labels in 1-5, a blank in 6 on initial statements, and code in 7-72. Keep names to six characters or fewer. Use labeled FORMAT with WRITE on unit 3. Reserve a blank for printer control. Use labeled DO loops or arithmetic IF where useful. Use real division for fractions. Finish the main program with STOP and a separate END card.',
+  read:'Use formatted READ on unit 1. Document the field widths and how to end the records, such as a known count or a sentinel. Include any required sentinel in the data file.'
+ },
+ cobol:{
+  label:'IBM COBOL D',banner:'CBDCL3-10',file:'MYJOB.cob',launcher:'index.html#cobol',
+  example:{goal:'Make a shipping manifest for a mobile library. Count the crates and the books inside them.',inputs:'One crate per city. Porto has 42 books, Coimbra has 18, and Lisbon has 67.',output:'List each city and its book count. Show the total number of crates and books at the bottom.',criteria:'Expect 3 crates and 127 books. A fourth crate for Faro with 25 books should make 4 crates and 152 books.',cards:true},
+  rules:"Use a single uppercase, fixed-form ASCII COBOL D program. Reserve columns 1-6 for sequence numbers. Leave 7 blank on ordinary cards. Begin division and paragraph names in 8 and statements in 12. End code by 72. Follow labs/01_HELLO.cob for the IBM-360 configuration. Use single quotes, full PICTURE, periods, DISPLAY and STOP RUN. Avoid PIC, END-IF and modern COBOL syntax.",
+  read:"Follow labs/13_SHIP.cob for SELECT with ASSIGN TO 'SYS004' UNIT-RECORD 2540R, an 80-character record with FILLER as needed, OPEN INPUT, READ with AT END, and CLOSE. Explain the positions of the data fields."
+ }
+};
+let language='fortran';
+const drafts={};
+const edit=$('request');
+const model=()=>specs[language];
+const readForm=()=>({...Object.fromEntries(fields.map(id=>[id,$(id).value])),cards:$('cards').checked});
+function fillForm(form){
+ fields.forEach(id=>$(id).value=form[id]||'');
+ $(form.cards?'cards':'inline').checked=true;
+}
+function command(){
+ return 'node run360.cjs '+language+' '+model().file+($('cards').checked?' data.txt':'');
+}
+function promptText(){
+ const form=readForm(),m=model(),name=m.file;
+ if(!form.goal.trim())return '';
+ return [
+  'Please write a beginner-friendly '+m.label+' program, then compile, link, and run it on the IBM System/360 Model 30 trainer.',
+  '',
+  'Goal',
+  form.goal.trim(),
+  '',
+  'Inputs',
+  form.inputs.trim()?form.inputs:'State your assumptions. Ask me if a missing value would change the answer.',
+  form.cards?'Create a separate fixed-width data.txt file. Keep the original field positions.':'Put the input values in the source. Do not require runtime input.',
+  '',
+  'Printer report',
+  form.output.trim()||'Print clearly labeled answers with units on the IBM 1403.',
+  '',
+  'Checks',
+  form.criteria.trim()||'Choose one small example that I can verify by hand and explain the expected answer.',
+  '',
+  'Source and target',
+  'Use the supplied Model 30 project with DOS/360 26.2 and '+m.label+' ('+m.banner+'). The browser launcher is '+m.launcher+'.',
+  'Create '+name+' as plain source. Preserve leading spaces and avoid tabs. Omit DOS control cards and delimiters from all input files.',
+  m.rules,
+  ...(form.cards?[m.read]:[]),
+  '',
+  'Run on the actual trainer',
+  'From the project root, run this command with Node.js 22 or 24.',
+  command(),
+  '',
+  'Check the exit code. In the new runs/ subfolder, inspect status.json, compiler diagnostics, the link step, and normal job completion. Read the actual output after the bare // EXEC line and before EOJ. Compare the observed values with an independent calculation. Correct mistakes and rerun as needed. Explain what you changed.',
+  '',
+  'Return '+name+(form.cards?', data.txt':'')+', the exact command, and the actual job.jcl, printer.txt, console.txt, result.txt, and status.json from the run. Explain the program in plain English and give me one meaningful change to try.',
+  '',
+  'If you cannot access or run this trainer, state that clearly. Provide the source, any data cards, and local steps. Label unverified answers as predictions. Never fabricate output or count a run on a different compiler as proof.'
+ ].join('\n')+'\n';
+}
+function status(text='',alert=false){
+ $('status').textContent=text;$('status').classList.toggle('alert',alert);
+}
+function display(){
+ const d=drafts[language],stale=d.base!==promptText(),hand=d.base!==edit.value;
+ $('command').textContent=command();
+ $('copy').disabled=$('save').disabled=!edit.value.trim()||stale;
+ $('apply').disabled=!$('goal').value.trim();
+ $('flag').textContent=stale?'Rebuild needed':hand?'Manually edited':edit.value?'Editable request':'Waiting for topic';
+ $('flag').classList.toggle('alert',stale);
+ $('note').textContent=stale?'The fields changed. Choose Build request to replace the edited text.':hand?'Direct edits are protected until you rebuild.':'Each language keeps a separate draft in this tab.';
+ $('note').classList.toggle('alert',stale);
+ $('restore').hidden=!d.preReset;
+ if(d.preReset)$('restore').textContent='Undo '+d.preReset.action;
+ $('undo').hidden=!d.before;
+}
+function capture(){
+ const d=drafts[language];return {form:readForm(),text:edit.value,base:d.base,top:edit.scrollTop};
+}
+function load(snapshot){
+ fillForm(snapshot.form);
+ const d=drafts[language];d.base=snapshot.base;edit.value=snapshot.text;edit.scrollTop=snapshot.top||0;
+ display();status();
+}
+function choose(next){
+ if(drafts[language])drafts[language].state=capture();
+ language=next;
+ for(const lang of Object.keys(specs))$(lang).setAttribute('aria-pressed',String(lang===language));
+ if(!drafts[language]){
+  fillForm(model().example);
+  const base=promptText();
+  drafts[language]={base,state:{form:readForm(),text:base,base}};
+ }
+ load(drafts[language].state);
+}
+function rebuild(explicit){
+ const d=drafts[language];
+ if(explicit&&edit.value!==promptText())d.before={base:d.base,text:edit.value,top:edit.scrollTop};
+ d.base=promptText();edit.value=d.base;edit.scrollTop=0;display();status(explicit?'Ready to review. Edit the text before sharing if needed.':'');
+ if(explicit&&matchMedia('(max-width:810px)').matches)$('preview').scrollIntoView({block:'start'});
+}
+function changed(){
+ const d=drafts[language];
+ if(edit.value===d.base)rebuild(false);
+ else{status();display();}
+}
+function preset(sample){
+ const d=drafts[language];d.preReset={...capture(),action:sample?'example':'new topic',prior:d.before};d.before=null;
+ fillForm(sample?model().example:{});rebuild(false);$('goal').focus({preventScroll:true});
+}
+$('fortran').onclick=()=>choose('fortran');$('cobol').onclick=()=>choose('cobol');
+$('fresh').onclick=()=>preset(false);$('sample').onclick=()=>preset(true);
+$('restore').onclick=()=>{const d=drafts[language],old=d.preReset;if(!old)return;d.preReset=null;d.before=old.prior;load(old);};
+$('apply').onclick=()=>rebuild(true);
+$('undo').onclick=()=>{
+ const d=drafts[language],old=d.before;
+ if(!old)return;
+ d.before=null;d.base=old.base;edit.value=old.text;edit.scrollTop=old.top;
+ status('Previous request restored.');display();
+};
+fields.concat(['inline','cards']).forEach(id=>$(id).addEventListener('input',changed));
+edit.addEventListener('input',()=>{status();display();});
+$('copy').onclick=async()=>{
+ const saved=edit.value;let ok=false;
+ try{await navigator.clipboard.writeText(saved);ok=true;}catch(e){}
+ if(edit.value!==saved)return;
+ if(!ok){edit.focus();edit.select();try{ok=document.execCommand('copy');}catch(e){}}
+ status(ok?'Copied. Paste into your AI conversation with the project files.':'Text selected. Press Ctrl+C or Command+C to copy.',!ok);
+};
+$('save').onclick=()=>{
+ const name=language+'-request.txt',url=URL.createObjectURL(new Blob([edit.value],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),4000);
+ status('Prepared '+name+'.');
+};
+function fromAnchor(){
+ const lang=location.hash.toLowerCase()==='#cobol'?'cobol':'fortran';
+ choose(lang);
+}
+if(window.frameElement){
+ document.querySelector('header').hidden=true;
+ document.body.style.background='#f0f1ea';
+}
+window.addEventListener('hashchange',fromAnchor);
+fromAnchor();
+</script>
+</body>
+</html>

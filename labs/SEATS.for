@@ -1,0 +1,8 @@
+      INTEGER TOTAL,SOLD,FREE
+      TOTAL=120
+      SOLD=87
+      FREE=TOTAL-SOLD
+      WRITE (3,10) FREE
+   10 FORMAT (1X,I3,' SEATS LEFT')
+      STOP
+      END

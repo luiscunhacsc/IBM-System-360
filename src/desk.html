@@ -1,0 +1,69 @@
+<nav id="cbSwitch" aria-label="Model 30 workspace">
+  <div class="cbIdentity">
+    <svg viewBox="0 0 64 42" width="57" height="38" aria-hidden="true">
+      <path d="M1 10L10 1H63V41H1Z" fill="#ffca68"/>
+      <path d="M8 15v7m6-11v7m6 6v7m6-19v7m6 7v7m6-17v7m6-14v7m6 3v7m6-14v7M8 27v5m24-22v5" stroke="#112734" stroke-width="3.6"/>
+    </svg>
+    <div><small>IBM &nbsp; / &nbsp; MODEL 30</small><strong>System/360</strong></div>
+  </div>
+  <div class="cbNav" role="group" aria-label="Switch workspace">
+    <button id="cbDeskBtn" aria-pressed="true">COBOL D</button>
+    <button id="cbFortranBtn" aria-pressed="false">Basic FORTRAN IV</button>
+    <button id="cbMachineBtn" aria-pressed="false">Operator console</button>
+  </div>
+  <button id="cbAI" aria-haspopup="dialog">AI Workshop</button>
+</nav>
+<dialog id="cbWorkshop" aria-labelledby="cbWorkshopTitle">
+  <header><strong id="cbWorkshopTitle">AI Workshop</strong><button id="cbClose">Return to the Model 30</button></header>
+  <iframe id="cbFrame" title="Build an offline programming request"></iframe>
+</dialog>
+<main id="cbDesk">
+ <div class="cbToolbar">
+  <label for="cbSample">Program</label><select id="cbSample"></select>
+  <button id="cbReset">Reset example</button>
+  <div class="cbGrow"></div>
+  <span id="cbLamp">Mounting disks</span>
+  <button id="cbRun" disabled>Run COBOL</button><button id="cbStop" disabled>Stop</button>
+ </div>
+ <div id="cbIntro"><b id="cbStory"></b><span id="cbTry"></span></div>
+ <div class="cbGrid">
+  <section class="cbPanel">
+    <div class="cbTitle"><h2>Source cards</h2><button id="cbOpen">Open .cob</button><button id="cbSave">Save .cob</button></div>
+    <div id="cbScale" aria-hidden="true"><span>12345678901234567890123456789012345678901234567890123456789012345678901234567890</span></div>
+    <textarea id="cbSource" class="cbEditor" aria-label="COBOL source" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off"></textarea>
+    <div class="cbMeta" id="cbCount"></div>
+    <div class="cbTitle"><h2>Data cards</h2><button id="cbOpenData">Open data</button><button id="cbSaveData">Save data</button></div>
+    <textarea id="cbData" class="cbEditor" aria-label="Data cards" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off"></textarea>
+    <div class="cbMeta" id="cbDataCount"></div>
+    <input type="file" id="cbFile" hidden>
+    <input type="file" id="cbDataFile" accept=".txt,.dat,text/plain" hidden>
+  </section>
+  <section class="cbPanel cbRight">
+    <div class="cbTitle"><h2>Job monitor</h2><button id="cbStatus" disabled>Save status</button></div>
+    <div class="cbStage" aria-label="Job progress"><span>2540 &nbsp; Read</span><span>Compile</span><span>Link</span><span>Execute</span></div>
+    <div id="cbMessage" role="status" aria-live="polite">Getting the DOS/360 disks ready.</div>
+    <div class="cbTabs" role="group" aria-label="Job records">
+     <button data-cb="result" aria-pressed="true">Result</button>
+     <button data-cb="printer" aria-pressed="false">1403 printer</button>
+     <button data-cb="console" aria-pressed="false">1052 console</button>
+     <button data-cb="job" aria-pressed="false">Job deck</button>
+    </div>
+    <pre id="cbPrint" tabindex="0" aria-label="Job records"></pre>
+    <div class="cbTitle cbEnd"><span class="cbGrow" id="cbWhat"></span><button id="cbExport" disabled>Save result</button></div>
+    <details id="cbTips" open>
+     <summary>Writing for this compiler</summary>
+     <div id="cbCobTips">
+      <p>Use columns 1–6 for optional sequence numbers. Leave 7 blank on ordinary cards. Start headings in 8 and statements in 12. End code by 72.</p>
+      <p>Write <code>PICTURE</code> in full, use single quotes for literals and end sentences with periods. Open <b>1403 printer</b> to see compiler messages.</p>
+      <p>For input, try SHIP. Source is folded to uppercase. Data keeps its case. Each line fills one 80-column card.</p>
+     </div>
+     <div id="cbForTips" hidden>
+      <p>Put labels in columns 1–5. Leave 6 blank on the first card of a statement. Use columns 7–72 for code. Start a comment with C in column 1.</p>
+      <p>Read from unit 1 and write to unit 3. Use a labeled <code>FORMAT</code> and leave space for printer control. Source and data are folded to uppercase.</p>
+      <p>Try SHOW for input and a subroutine. Place the main program first and finish each unit with its own <code>END</code>.</p>
+     </div>
+    </details>
+  </section>
+ </div>
+ <footer><span id="cbSystem"></span><span>Each run restarts DOS. Save your cards and job records before closing this tab.</span></footer>
+</main>

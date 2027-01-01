@@ -1,0 +1,10 @@
+# Keep the self-contained page, sources and fixed-column records consistent across OSes.
+/index.html text eol=lf
+/AI-Workshop.html text eol=lf
+/src/** text eol=lf
+/tools/** text eol=lf
+/tests/** text eol=lf
+/examples/** text eol=lf
+/labs/** text eol=lf
+/fortran/** text eol=lf
+/run360.cjs text eol=lf
