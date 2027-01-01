@@ -1,0 +1,11 @@
+C     AN INTEGER TABLE: N, ITS SQUARE, AND ITS CUBE
+      WRITE (3,10)
+   10 FORMAT (26H    N    SQUARE       CUBE)
+      DO 20 I=1,10
+      J=I*I
+      K=J*I
+      WRITE (3,15) I,J,K
+   15 FORMAT (1X,I4,I10,I11)
+   20 CONTINUE
+      STOP
+      END

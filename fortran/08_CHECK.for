@@ -1,0 +1,13 @@
+      N=120
+      K=119
+      IF (N-K) 10,20,30
+   10 WRITE (3,40)
+      GO TO 90
+   20 WRITE (3,50)
+      GO TO 90
+   30 WRITE (3,60)
+   40 FORMAT (1X,'OVER CAPACITY')
+   50 FORMAT (1X,'FULL')
+   60 FORMAT (1X,'ROOM LEFT')
+   90 STOP
+      END

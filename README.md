@@ -1,83 +1,49 @@
-# 🧠 IBM System/360 – Documentação e Tutoriais
+# IBM System/360 Model 30
 
-Bem-vindo ao repositório dedicado à exploração do **IBM System/360** e dos sistemas operativos clássicos que marcaram a história da computação!
+Run **IBM Basic FORTRAN IV** and **IBM COBOL D** on one emulated Model 30. Watch DOS/360 read a deck, compile it, link it, and send the report to the IBM 1403 printer. You can also take over at the 2030 operator panel.
 
-📚 Aqui encontras **tutoriais acessíveis**, documentação simplificada e recursos úteis para quem quer experimentar a sensação de trabalhar com **mainframes dos anos 60 a 80**, utilizando emuladores modernos como o **Hercules** e sistemas prontos a usar como o **TK4-** (MVS 3.8j).
+**Start here.** Download the project as a ZIP and extract it. Open [index.html](index.html) from the extracted folder in a current desktop browser. If you have only the HTML file, open it directly. The page includes both disk packs, the console, the compilers, and 58 editable examples. You can disconnect from the network. GitHub’s file viewer shows the file without running it.
 
----
+## Your first two jobs
 
-## 🎯 Objetivo
+The box office has sold 87 tickets for a theater that seats 120 people. Predict how many more tickets you can sell.
 
-Este repositório tem como missão **tornar o mundo dos mainframes acessível a todos**, seja por curiosidade histórica, por aprendizagem técnica, ou apenas por diversão.
+1. With **COBOL D** selected, keep **SEATS** and click **Run COBOL**. The printer reports `SEATS LEFT  033`.
+2. Select **Basic FORTRAN IV** and click **Run FORTRAN**. You should see ` 33 SEATS LEFT`. The COBOL picture fills the field with zeros. The FORTRAN format uses spaces.
+3. In FORTRAN, change `SOLD=87` to `SOLD=109`. In COBOL, change `VALUE 87.` on card 000100 to `VALUE 109.` Keep the period. Run each job again. Do the two programs agree on the 11 seats left?
+4. Open **1403 printer**. Find the line containing only `// EXEC`. The lines below it are the program’s report. The source and compiler messages appear higher up.
 
-Vamos explorar:
+| I want to… | Where to go |
+| --- | --- |
+| Work through the examples | [Lab guide](labs/README.md) with 24 COBOL and 34 FORTRAN programs |
+| Load my own source or data cards | [Card layout, input and troubleshooting](docs/OPERATING.md) |
+| Learn the physical controls | **Operator console** → **Begin my first job**, or choose a panel lesson |
+| Ask an AI assistant to write and test a program | **AI Workshop** or [the standalone worksheet](AI-Workshop.html) and [instructions](AI-ASSISTED.md) |
+| Rebuild the page or check the original trainer | [Engine, provenance and regression tests](docs/ENGINE.md) |
 
-- A arquitetura e funcionamento do IBM System/360
-- O uso de sistemas operativos clássicos como o MVS 3.8j
-- Linguagens de programação da época (COBOL, PL/I, Fortran, Assembler)
-- Emuladores e ambientes modernos para simular um mainframe no teu PC
-- Exemplos práticos e exercícios para aprender como se trabalhava com cartões perfurados, JCL e terminais 3270
+A desk submission starts DOS from clean disk copies. The console shows the latest physical job. Each language keeps its own edits during the session. Save source, data and records before closing the page or replacing a job.
 
----
+## Run from a terminal
 
-## 🚀 Primeiros Passos
+Use Node.js 22 or 24 in the extracted project root. No npm installation is required.
 
-### 1. Ler o tutorial de introdução
-Começa por [introducao_ao_ibm_360.md](introducao_ao_ibm_360.md) se nunca usaste um mainframe ou se queres reviver os tempos do **MVS em cartões perfurados**!
+```sh
+node run360.cjs cobol labs/02_SEATS.cob
+node run360.cjs fortran fortran/02_SEATS.for
+node run360.cjs cobol labs/20_BOOKS.cob labs/20_BOOKS.data.txt
+node run360.cjs fortran fortran/29_SHOW.for fortran/29_SHOW.data.txt
+```
 
-### 2. Alternativa em formatos Word e PDF
-Também podes consultar o mesmo conteúdo em outros formatos:
+BOOKS posts four cards and rejects three. The net shipment is 50 books. SHOW uses a subroutine and one data card to calculate a running time of 93 minutes with two minutes to spare.
 
-- 📄 [IBM System 360 Tutorial 1.docx](IBM%20System%20360%20Tutorial%201.docx)
-- 📄 [IBM System 360 Tutorial 1.pdf](IBM%20System%20360%20Tutorial%201.pdf)
+Every submitted job creates a separate directory under `runs/` with the source, optional data, 80-column job deck, console log, printer listing, extracted report and JSON status. Run `node run360.cjs --help` for options and limits. Run `node tests/all.cjs` to check the build, machine, runner, boundary cases and all 58 menu programs.
 
----
+## Original Portuguese tutorials
 
-## 💥 Um projeto arrojado e de extremo risco
+Start with the [introduction in Markdown](introducao_ao_ibm_360.md) or read Tutorial 1 in [Word](IBM%20System%20360%20Tutorial%201.docx) or [PDF](IBM%20System%20360%20Tutorial%201.pdf). These are the original files. The Hercules and TK4- material covers a separate route to MVS 3.8j. The browser exercises run DOS/360 26.2.
 
-O desenvolvimento do IBM System/360 foi uma das apostas **mais ousadas da história da IBM**. A empresa investiu mais de **5 mil milhões de dólares** (em valores da década de 60!) numa arquitetura inteiramente nova e incompatível com os seus próprios produtos anteriores. Esta decisão poderia ter levado ao colapso da empresa — mas em vez disso, **redefiniu a indústria da computação** e garantiu à IBM o domínio do mercado por décadas.
+## Project history
 
----
+[Luís Cunha](https://github.com/luiscunhacsc) maintains this educational project. The integrated desk uses the processor, operator lessons and disk images from the [Model 30 emulator project](https://github.com/luiscunhacsc/IBM-System-360-Model-30-Emulator/tree/54a0c12606ef81b15714f1e81685e0a469a7bc77). Timing, internal lamps and some service controls are approximate. See the [implementation notes](docs/ENGINE.md) for the exact builds and limitations.
 
-## 🔗 Recursos externos recomendados
-
-Além dos tutoriais em desenvolvimento neste repositório, recomendamos fortemente a consulta do repositório (em inglês):
-
-👉 **[Awesome Mainframes](https://github.com/FuzzyMainframes/Awesome-Mainframes/tree/master)**  
-Uma curadoria de ferramentas, tutoriais, recursos históricos e modernos sobre mainframes IBM.
-
----
-
-## 🛠️ Recursos Planeados
-
-- [ ] Guia completo de instalação do TK4- no Windows, Linux e Mac
-- [ ] Tutoriais de programação em COBOL e JCL
-- [ ] Exemplos de jobs reais (batch jobs)
-- [ ] Mini projetos históricos (simular folha de salários, compiladores, etc.)
-- [ ] Curiosidades sobre o IBM 360 e os seus sucessores (370, 390…)
-
----
-
-## 💡 Porque aprender sobre mainframes?
-
-> "Para compreender o presente da computação, é preciso conhecer o seu passado."
-
-Os mainframes ainda hoje executam sistemas bancários, seguradoras e governos. Entender a sua base ajuda a perceber conceitos como batch processing, segurança, alta disponibilidade e design robusto de software.
-
----
-
-## 📬 Contribuições
-
-Se também és apaixonado por retrocomputação ou tens materiais sobre o IBM System/360, sê bem-vindo a contribuir! Sugestões, correções e novos tutoriais são sempre bem-vindos.
-
----
-
-## 📘 Licença
-
-Este repositório está disponível sob a licença MIT. Consulta o ficheiro `LICENSE` para mais detalhes.
-
----
-
-### 🎩 Mantenedor
-
-Este projeto é mantido por [Luís Cunha](https://github.com/luiscunhacsc), professor e entusiasta da história da computação.
+The original tutorial README identifies the tutorial project as MIT-licensed. For the emulator and historical software, see the [source records](docs/ENGINE.md#source-records). For more mainframe resources, browse [Awesome Mainframes](https://github.com/FuzzyMainframes/Awesome-Mainframes).

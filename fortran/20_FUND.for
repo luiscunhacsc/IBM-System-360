@@ -1,0 +1,10 @@
+      REAL MONEY,RATE
+      MONEY=100.0
+      RATE=0.05
+      DO 20 I=1,3
+      MONEY=MONEY*(1.0+RATE)
+      WRITE (3,10) I,MONEY
+   10 FORMAT (1X,I2,F10.2)
+   20 CONTINUE
+      STOP
+      END
