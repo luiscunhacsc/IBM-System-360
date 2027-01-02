@@ -6,6 +6,12 @@ Run **IBM Basic FORTRAN IV** and **IBM COBOL D** on one emulated Model 30. Watch
 
 **To work offline**, download the project as a ZIP, extract it and open [index.html](index.html) in a current desktop browser. The HTML file alone contains both disk packs, the console, the compilers and 58 editable examples.
 
+## Arquivo 360 · Interactive exhibition
+
+[Português](https://ibm-system-360.luiscunha85.chatgpt.site/) · [English](https://ibm-system-360.luiscunha85.chatgpt.site/en) · [Source and local setup](arquivo-360/README.md)
+
+Explore the Model 30 in 3D, see records from Portugal, punch a card or follow the guided SEATS exercise. [Open the console with exhibition navigation](https://ibm-system-360.luiscunha85.chatgpt.site/en#console) to keep Home, the lab and the manuals within reach.
+
 ## Your first two jobs
 
 The box office has sold 87 tickets for a theater that seats 120 people. Predict how many more tickets you can sell.

@@ -1,0 +1,5 @@
+# Preserve the exact bytes verified by files.json on Windows and Unix.
+/dist/** -text
+*.cjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf

@@ -1,0 +1,88 @@
+<!doctype html><html lang="pt-PT"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emulador IBM System/360: programar em FORTRAN IV e COBOL D</title>
+<meta name="description" content="Executa o programa SEATS no IBM System/360 Model 30 com DOS/360. Compara os dois programas, altera as vendas e lê a listagem da IBM 1403.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Luís Cunha">
+<link rel="canonical" href="https://ibm-system-360.luiscunha85.chatgpt.site/programar-ibm-360">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Arquivo 360">
+<meta property="og:url" content="https://ibm-system-360.luiscunha85.chatgpt.site/programar-ibm-360">
+<meta property="og:title" content="Emulador IBM System/360: programar em FORTRAN IV e COBOL D">
+<meta property="og:description" content="Executa o programa SEATS no IBM System/360 Model 30 com DOS/360. Compara os dois programas, altera as vendas e lê a listagem da IBM 1403.">
+<meta property="og:image" content="https://ibm-system-360.luiscunha85.chatgpt.site/assets/hero.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1440"><meta property="og:image:height" content="802">
+<meta property="og:image:alt" content="Reconstrução do IBM System/360 Model 30 com a unidade IBM 2030 e a impressora de consola IBM 1052">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Emulador IBM System/360: programar em FORTRAN IV e COBOL D">
+<meta name="twitter:description" content="Executa o programa SEATS no IBM System/360 Model 30 com DOS/360. Compara os dois programas, altera as vendas e lê a listagem da IBM 1403.">
+<meta name="twitter:image" content="https://ibm-system-360.luiscunha85.chatgpt.site/assets/hero.jpg"><meta name="twitter:image:alt" content="Reconstrução do IBM System/360 Model 30 com a unidade IBM 2030 e a impressora de consola IBM 1052">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://ibm-system-360.luiscunha85.chatgpt.site/#site","url":"https://ibm-system-360.luiscunha85.chatgpt.site/","name":"Arquivo 360","inLanguage":["pt-PT","en-US"],"creator":{"@id":"https://ibm-system-360.luiscunha85.chatgpt.site/#autor"}},{"@type":"Person","@id":"https://ibm-system-360.luiscunha85.chatgpt.site/#autor","name":"Luís Cunha","url":"https://github.com/luiscunhacsc"},{"@type":"ImageObject","@id":"https://ibm-system-360.luiscunha85.chatgpt.site/#imagem","contentUrl":"https://ibm-system-360.luiscunha85.chatgpt.site/assets/hero.jpg","url":"https://ibm-system-360.luiscunha85.chatgpt.site/assets/hero.jpg","width":1440,"height":802,"caption":"Reconstrução do IBM System/360 Model 30 com a unidade IBM 2030 e a impressora de consola IBM 1052"},{"@type":"WebPage","@id":"https://ibm-system-360.luiscunha85.chatgpt.site/programar-ibm-360#pagina","url":"https://ibm-system-360.luiscunha85.chatgpt.site/programar-ibm-360","name":"Emulador IBM System/360: programar em FORTRAN IV e COBOL D","description":"Executa o programa SEATS no IBM System/360 Model 30 com DOS/360. Compara os dois programas, altera as vendas e lê a listagem da IBM 1403.","inLanguage":"pt-PT","isPartOf":{"@id":"https://ibm-system-360.luiscunha85.chatgpt.site/#site"},"primaryImageOfPage":{"@id":"https://ibm-system-360.luiscunha85.chatgpt.site/#imagem"},"isAccessibleForFree":true,"author":{"@id":"https://ibm-system-360.luiscunha85.chatgpt.site/#autor"},"about":{"@type":"Thing","name":"IBM System/360 Model 30","alternateName":"IBM 360/30","sameAs":"https://www.computerhistory.org/revolution/mainframe-computers/7/161/570?position=3"},"mainEntity":{"@type":"LearningResource","name":"Emulador IBM System/360: programar em FORTRAN IV e COBOL D","inLanguage":"pt-PT","learningResourceType":"Tutorial","teaches":"Executar e comparar o exemplo SEATS em Basic FORTRAN IV e COBOL D no emulador do IBM System/360 Model 30.","url":"https://ibm-system-360.luiscunha85.chatgpt.site/programar-ibm-360","author":{"@id":"https://ibm-system-360.luiscunha85.chatgpt.site/#autor"},"isAccessibleForFree":true}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Arquivo 360","item":"https://ibm-system-360.luiscunha85.chatgpt.site/"},{"@type":"ListItem","position":2,"name":"Emulador IBM System/360: programar em FORTRAN IV e COBOL D","item":"https://ibm-system-360.luiscunha85.chatgpt.site/programar-ibm-360"}]}]}</script>
+<link rel="preload" href="/assets/Plex600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/Plex400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/icon.svg"><link rel="stylesheet" href="/estilo.css?v=7"><link rel="stylesheet" href="/inicio.css">
+<style>
+main{max-width:1180px!important}.bar .home{margin-right:0}h1{font-size:clamp(2.5rem,5.3vw,5.3rem);white-space:normal;line-height:1.04;max-width:20ch}
+h2{font-size:clamp(2rem,4vw,3.8rem);margin-bottom:20px}main section{border-top:1px solid #bec8ce;padding:50px 0}
+.introText{max-width:62ch;margin:26px 0;font-size:1.29rem}.go{display:inline-flex;align-items:center;text-decoration:none;background:#bd3017;color:#fff;padding:13px 20px;font:bold 1rem Plex,sans-serif;border-radius:4px}.go:hover{background:#952610;color:white}
+main .actions{margin:28px 0 0}.programs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%}.source{padding:18px;background:#152733;color:white;margin:20px 0;border-top:4px solid #ecb952}
+pre{white-space:pre;overflow:auto;line-height:1.62;font-size:clamp(.85rem,1.05vw,1.02rem);padding:0 0 12px}.source small{color:#ffce8d;font-family:Mono,monospace}
+.paperOut{padding:18px;margin-block:22px;background:repeating-linear-gradient(#f5f6ee 0 26px,#e6efe7 26px 52px);font-size:1rem}
+li{margin:10px 0}main p,ol{max-width:72ch}.credit{margin:20px 0 0}.bar a.home{min-height:44px}
+@media(max-width:850px){.programs{display:block}.programs article+article{margin-top:42px}main section{padding-block:34px}.introText{font-size:1.11rem}.source{padding:12px}.go{padding-inline:15px}}
+</style><link rel="alternate" hreflang="pt-PT" href="https://ibm-system-360.luiscunha85.chatgpt.site/programar-ibm-360">
+<link rel="alternate" hreflang="en-US" href="https://ibm-system-360.luiscunha85.chatgpt.site/programming-ibm-360">
+<link rel="alternate" hreflang="x-default" href="https://ibm-system-360.luiscunha85.chatgpt.site/programar-ibm-360">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="stylesheet" href="/idioma.css?v=8"></head>
+<body><header id="mast"><div class="wrap bar"><a class="brand" href="/" aria-label="Arquivo 360"><img src="/assets/icon.svg" width="40" height="31" alt=""><span>Arquivo 360</span></a><a href="/" class="home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9V21h5v-7h4v7h5V9"/></svg>Início</a><a class="home" href="/#laboratorio">Laboratório</a><div class="languages" role="group" aria-label="Idioma"><a href="/programar-ibm-360" lang="pt-PT" hreflang="pt-PT" title="Português (Portugal)" aria-label="Português (Portugal)" data-locale="pt-PT" aria-current="true"><img src="/assets/pt.svg" width="24" height="16" alt=""><span>PT</span></a><a href="/programming-ibm-360" lang="en-US" hreflang="en-US" title="English (US)" aria-label="English (US)" data-locale="en-US"><img src="/assets/gb.svg" width="24" height="16" alt=""><span>EN</span></a></div></div></header>
+<main class="wrap"><div class="gap"><p class="meta red">Emulador IBM System/360 Model 30 &nbsp; / &nbsp; DOS/360</p>
+<h1>O mesmo programa em <span>FORTRAN IV e COBOL D</span></h1>
+<p class="introText">Um teatro tem 120 lugares e a bilheteira já vendeu 87. Há 33 lugares livres. Porque é que, a partir dos mesmos dados, a impressora escreve <b>33</b> numa listagem e <b>033</b> na outra?</p>
+<div class="actions"><a class="go" href="/#guia-fortran">Iniciar em FORTRAN IV</a><a class="go" href="/#guia-cobol">Iniciar em COBOL D</a></div>
+<p class="credit">Os botões abrem o guia SEATS no emulador de Luís Cunha. Não precisas de instalar software. Para editar, recomenda-se um teclado físico.</p></div>
+<section><h2>Dos cartões à impressora</h2>
+<ol><li>Abre um dos guias e escolhe a linguagem assinalada na consola. Em <b>Program</b>, verifica se aparece <b>SEATS / The box office</b>. Clica em <b>Confirmar SEATS</b>.</li>
+<li>Escolhe <b>Run FORTRAN</b> ou <b>Run COBOL</b>. O monitor mostra a leitura, a compilação, a ligação e a execução. Espera por <b>Job complete</b>.</li>
+<li>Em <b>Result</b> aparece só a resposta. Para veres a listagem completa, seleciona <b>1403 printer</b>. O guia realça a linha que procuras. Se estiveres a trabalhar sem o guia, procura a linha que contém apenas <code>// EXEC</code> e lê o que vem a seguir.</li></ol></section>
+<section><h2>O que muda no código?</h2>
+<div class="programs"><article><h3>Basic FORTRAN IV</h3>
+<p>A variável <code>FREE</code> recebe a diferença. A instrução <code>WRITE</code> remete para a linha com a etiqueta <code>10</code>. É aí que o formato <code>I3</code> reserva três posições para o inteiro.</p>
+<div class="source"><small>SEATS / FORTRAN IV</small><pre tabindex="0">      INTEGER TOTAL,SOLD,FREE
+      TOTAL=120
+      SOLD=87
+      FREE=TOTAL-SOLD
+      WRITE (3,10) FREE
+   10 FORMAT (1X,I3,' SEATS LEFT')
+      STOP
+      END</pre></div>
+<p>O número ocupa duas posições. A restante, à esquerda, fica em branco. O <code>1X</code> inicial reserva um espaço para o controlo da impressão.</p>
+<pre class="paperOut"> 33 SEATS LEFT</pre>
+<a href="/assets/v2.pdf" target="_blank" rel="noopener">Manual de FORTRAN IV · PDF em inglês</a></article>
+<article><h3>COBOL D</h3><p>A instrução <code>SUBTRACT</code> guarda a diferença em <code>SPACES-LEFT</code>. A descrição desse campo, no cartão 000110, já determina a apresentação do número.</p>
+<div class="source"><small>SEATS / COBOL D</small><pre tabindex="0">000010 IDENTIFICATION DIVISION.
+000020 PROGRAM-ID. 'SEATS'.
+000030 ENVIRONMENT DIVISION.
+000040 CONFIGURATION SECTION.
+000050 SOURCE-COMPUTER. IBM-360.
+000060 OBJECT-COMPUTER. IBM-360.
+000070 DATA DIVISION.
+000080 WORKING-STORAGE SECTION.
+000090 77 CAPACITY PICTURE 999 VALUE 120.
+000100 77 ADMITTED PICTURE 999 VALUE 87.
+000110 77 SPACES-LEFT PICTURE 999.
+000120 PROCEDURE DIVISION.
+000130 OPENING-CUE.
+000140     SUBTRACT ADMITTED FROM CAPACITY GIVING SPACES-LEFT.
+000150     DISPLAY 'SEATS LEFT  ' SPACES-LEFT.
+000160     STOP RUN.</pre></div>
+<p>Com <code>PICTURE 999</code>, o campo tem três algarismos. A primeira posição mostra um zero. Aqui, o texto vem antes do número.</p>
+<pre class="paperOut">SEATS LEFT  033</pre>
+<a href="/assets/v3.pdf" target="_blank" rel="noopener">Manual de COBOL D · PDF em inglês</a></article></div></section>
+<section><h2>E se venderes mais 22 bilhetes?</h2><p>No guia, clica em <b>Alterar vendas</b> e depois em <b>Substituir por 109</b>. Também podes editar o 87 à mão: em FORTRAN, na linha <code>SOLD=87</code>; em COBOL, no cartão 000100, preservando o ponto final. Volta a executar o programa.</p>
+<details><summary>Conferir as duas listagens</summary><p>120 − 109 = 11. O cálculo é o mesmo. Compara o espaço no primeiro campo com o zero no segundo.</p><pre class="paperOut"> 11 SEATS LEFT
+SEATS LEFT  011</pre></details>
+<p class="credit">SEATS é um exercício didático contemporâneo. O emulador executa instruções, mas não reproduz fielmente os tempos nem todos os indicadores do painel. Consulta o <a href="https://github.com/luiscunhacsc/IBM-System-360" target="_blank" rel="noopener">projeto original</a> e as <a href="https://github.com/luiscunhacsc/IBM-System-360/blob/main/docs/ENGINE.md" target="_blank" rel="noopener">notas técnicas</a>.</p></section></main>
+<footer><div class="wrap bar"><a href="/">Arquivo 360 · Início</a><a href="/modelo">Explorar em 3D</a></div></footer></body></html>

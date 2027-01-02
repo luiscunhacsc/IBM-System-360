@@ -1,0 +1,42 @@
+:root{--signal:#f4ff00}
+.routes{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 0}.job .routes{margin:0 0 7px;gap:10px}
+.walk,.coach button{padding:10px 16px;min-height:44px;font-size:1rem;background:#14232e;color:white;border:1px solid #14232e;border-radius:4px;line-height:1.28}
+.walk::before{content:"";width:14px;height:12px;box-shadow:0 0 0 1px #18242a;border:3px solid var(--signal);border-radius:1px;flex-shrink:0}
+.walk:hover{background:#304653}.job .walk{border-color:#9cabb4}.tools .walk{font-size:.92rem;min-height:36px;border-color:#516270;color:#fff;padding:6px 12px}.tools .walk:hover{color:var(--signal)}
+.coach{background:#192c39;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;box-sizing:border-box;padding:16px max(3%,22px);border-top:1px solid #657781;line-height:1.32;flex:none;box-shadow:0 3px 14px #0001;z-index:5}
+.coach[hidden],.coach button[hidden],.tools [hidden]{display:none!important}
+#cardCoach{margin-top:24px;position:sticky;top:0;border-radius:5px}
+.coach small{color:var(--signal);font:500 .825rem var(--mono);letter-spacing:.04em;text-transform:uppercase;display:inline-block;margin-right:13px}
+.coach strong{font-size:1.18rem;line-height:1.25}.coach span{font-size:1.02rem;display:block;margin-top:5px;color:#eff5fa;max-width:84ch}
+.coachButtons{display:flex;gap:12px;align-items:center;flex-shrink:0}
+.coach .stopWalk{font-size:.94rem;background:none;border:1px solid #aeb8bf;color:white;padding:9px 13px}.coach .stopWalk:hover{color:var(--signal);border-color:var(--signal)}
+.coach .follow{background:var(--signal);color:#141c22}.coach .follow:hover{background:#fff963}
+body .beacon{outline:4px solid var(--signal)!important;outline-offset:2px!important;box-shadow:0 0 0 2px #111f2a,0 0 0 7px #182126,0 0 0 10px #f4ff0055;position:relative;z-index:2}
+body #card.beacon{filter:none}
+#cardCoach:not([hidden])+.hands{padding-bottom:25px}
+#guided{background:#e8ede8}
+@media(max-width:850px){
+ .coach{display:block;padding:12px 16px}.coachButtons{margin-top:10px;gap:8px;flex-wrap:wrap}
+ .coach button,.coach .stopWalk{padding:7px 10px;min-height:37px;font-size:.92rem}
+ .coach span{font-size:.96rem}.coach strong{font-size:1.04rem}.coach small{font-size:.78rem}
+ .tools:has(.walk:not([hidden])) strong{display:none}.tools #inside{margin-right:auto;white-space:nowrap}
+ .tools{min-height:47px}#cardCoach{top:0;margin-inline:-3%;position:sticky}
+ .routes{gap:9px}.routes .walk{font-size:.96rem}
+}
+@media(max-width:460px){.routes button{width:100%}.tools{gap:6px}.tools .walk{padding:6px 9px}.coach small{margin-right:8px}.coach{padding:10px 12px}.coach strong{font-size:1rem}.coach span{font-size:.92rem}.coachButtons{margin-top:7px}.coach .follow{max-width:68%}}
+@media(max-height:520px){.coach{padding:7px 12px;max-height:37dvh;overflow:auto;display:flex;gap:10px}.coach[hidden]{display:none}.coachButtons{margin-top:0}.tools{min-height:40px;padding-block:2px}.coach span{font-size:.9rem}.coach strong{font-size:1rem}.coach button{min-height:32px}.coachButtons{flex-shrink:1}.coachButtons button{white-space:nowrap}}
+
+@keyframes proximoClique {
+  0%,100% {box-shadow:0 0 0 2px #111f2a,0 0 0 7px #141d22,0 0 0 7px #efff0000,0 0 4px 7px #efff0010}
+  43% {box-shadow:0 0 0 2px #111f2a,0 0 0 7px #141d22,0 0 0 10px #f4ff00ef,0 0 15px 11px #edff008a}
+  84% {box-shadow:0 0 0 2px #111f2a,0 0 0 7px #141d22,0 0 0 15px #f4ff0000,0 0 20px 13px #edff0000}
+}
+@media (prefers-reduced-motion:no-preference) {
+  button.beacon:not(:disabled)[data-guided="true"], input.beacon[data-guided="true"], select.beacon[data-guided="true"], .coach button.pulse-next:not([hidden]) {
+    animation:proximoClique 1.65s ease-in-out infinite;
+    transition:none;
+  }
+}
+
+.coach .pulse-next:not([hidden]){outline:2px solid #f4ff00;outline-offset:3px}
+@media(forced-colors:active){body .beacon,.coach .pulse-next{animation:none;outline:4px solid Highlight!important}}
